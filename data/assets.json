@@ -1,0 +1,122 @@
+[
+  {
+    "id": "asset-001",
+    "name": "牙模-上颌",
+    "type": "视频",
+    "format": "mp4",
+    "filePath": "/assets/video/dental-model-upper.mp4",
+    "description": "上颌牙模360°旋转展示，用于产品演示视频",
+    "tags": ["牙模", "展示", "产品演示"],
+    "productId": "prod-001",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "asset-002",
+    "name": "牙模-下颌",
+    "type": "视频",
+    "format": "mp4",
+    "filePath": "/assets/video/dental-model-lower.mp4",
+    "description": "下颌牙模360°旋转展示，突出后槽牙区域",
+    "tags": ["牙模", "展示", "产品演示"],
+    "productId": "prod-001",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "asset-003",
+    "name": "牙模-智齿特写",
+    "type": "图片",
+    "format": "png",
+    "filePath": "/assets/image/wisdom-tooth-closeup.png",
+    "description": "智齿位置特写，展示C型刷的清洁角度",
+    "tags": ["智齿", "特写", "产品演示"],
+    "productId": "prod-003",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "asset-004",
+    "name": "Logo-主标识",
+    "type": "SVG",
+    "format": "svg",
+    "filePath": "/assets/logo/logo-primary.svg",
+    "description": "Corner Clean品牌主标识，蓝色渐变",
+    "tags": ["品牌", "Logo", "主标识"],
+    "productId": "",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "asset-005",
+    "name": "Logo-反白版",
+    "type": "SVG",
+    "format": "svg",
+    "filePath": "/assets/logo/logo-white.svg",
+    "description": "Corner Clean品牌标识白色版，用于深色背景",
+    "tags": ["品牌", "Logo", "反白"],
+    "productId": "",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "asset-006",
+    "name": "包装-产品包装设计",
+    "type": "AI文件",
+    "format": "ai",
+    "filePath": "/assets/design/package-L-Brush.ai",
+    "description": "L Brush产品包装设计稿，含刀版线和印刷色值",
+    "tags": ["包装", "设计稿", "印刷"],
+    "productId": "prod-001",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "asset-007",
+    "name": "菌斑显示实验",
+    "type": "视频",
+    "format": "mp4",
+    "filePath": "/assets/video/plaque-disclosure.mp4",
+    "description": "刷牙前后菌斑显示液对比，直观展示清洁效果",
+    "tags": ["实验", "菌斑", "对比"],
+    "productId": "prod-001",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "asset-008",
+    "name": "儿童牙模",
+    "type": "图片",
+    "format": "png",
+    "filePath": "/assets/image/kids-dental-model.png",
+    "description": "儿童乳牙列牙模，用于儿童产品展示",
+    "tags": ["儿童", "牙模", "乳牙"],
+    "productId": "prod-004",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "asset-009",
+    "name": "舌苔清洁对比",
+    "type": "视频",
+    "format": "mp4",
+    "filePath": "/assets/video/tongue-before-after.mp4",
+    "description": "刮舌前后舌苔对比，展示Tongue Cleaner效果",
+    "tags": ["舌苔", "对比", "实验"],
+    "productId": "prod-005",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "asset-010",
+    "name": "产品全家福",
+    "type": "图片",
+    "format": "png",
+    "filePath": "/assets/image/product-family.png",
+    "description": "Corner Clean全系列产品合影，白底棚拍",
+    "tags": ["产品", "全家福", "品牌"],
+    "productId": "",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "evi-001",
+    "topic": "牙菌斑",
+    "description": "牙菌斑是一种由细菌及其代谢产物组成的生物膜，附着于牙面、牙缝和修复体表面。1mg牙菌斑含约10^8个细菌。它是龋病和牙周病的始动因子。",
+    "source": "《口腔生物学》第4版，人民卫生出版社，第3章",
+    "sourceType": "教材",
+    "sourceUrl": "",
+    "keyFinding": "牙菌斑是口臭和蛀牙的根源，物理清除是唯一有效方法",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "evi-002",
+    "topic": "为什么智齿容易蛀",
+    "description": "智齿位于牙弓最后方，萌出角度常异常(近中倾斜占43%)，与邻牙形成难以清洁的间隙。研究表明智齿邻面龋发生率高达52%，且因位置深在常常发展到牙髓炎才被发现。",
+    "source": "Ali, K. et al. (2020). 'Distal cervical caries in mandibular third molars.' British Dental Journal, 228(8), 603-607.",
+    "sourceType": "论文",
+    "sourceUrl": "https://doi.org/10.1038/s41415-020-1440-8",
+    "keyFinding": "智齿近中倾斜导致清洁死角，52%的人智齿邻面发生龋坏",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "evi-003",
+    "topic": "口臭的成因",
+    "description": "约85-90%的口臭来源于口腔。舌背后1/3是VSC(挥发性硫化物)的主要产生部位。牙周炎患者VSC水平是健康人群的8倍。",
+    "source": "Aydin, M. & Harvey-Woodworth, C.N. (2014). 'Halitosis: a new definition and classification.' British Dental Journal, 217(1), E1.",
+    "sourceType": "论文",
+    "sourceUrl": "https://doi.org/10.1038/sj.bdj.2014.552",
+    "keyFinding": "85%口臭源于口腔，舌苔和牙周袋是VSC主要来源",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "evi-004",
+    "topic": "牙缝刷 vs 牙线",
+    "description": "系统综述纳入12项RCT研究，meta分析显示：牙缝刷在清除邻面菌斑方面显著优于牙线(SMD=0.68, 95%CI 0.41-0.95)，且用户依从性更高。牙缝较大(>0.8mm)时优势更明显。",
+    "source": "Slot, D.E. et al. (2008). 'The efficacy of interdental brushes on plaque and parameters of periodontal inflammation.' International Journal of Dental Hygiene, 6(4), 253-264.",
+    "sourceType": "论文",
+    "sourceUrl": "https://doi.org/10.1111/j.1601-5037.2008.00330.x",
+    "keyFinding": "牙缝刷清除菌斑效果显著优于牙线，尤其是牙缝>0.8mm时",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "evi-005",
+    "topic": "刷牙清除率",
+    "description": "实验表明，常规刷牙仅能清除牙面约60%的菌斑；邻面区(牙缝)的清除率仅约30%。使用牙缝刷作为补充可将邻面清除率提升至85%以上。",
+    "source": "《预防口腔医学》第2版，北京大学医学出版社，第5章",
+    "sourceType": "教材",
+    "sourceUrl": "",
+    "keyFinding": "常规刷牙仅清除60%菌斑，牙缝清洁率仅30%",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "evi-006",
+    "topic": "正畸与白斑",
+    "description": "正畸治疗期间牙釉质脱矿(白斑)发生率高达50-70%。主要原因是托槽周围菌斑滞留，且患者清洁难度成倍增加。使用专用正畸清洁工具可将白斑发生率降低至15%以下。",
+    "source": "Sundararaj, D. et al. (2015). 'Critical evaluation of incidence and prevalence of white spot lesions during fixed orthodontic appliance treatment.' Journal of Pharmacy and Bioallied Sciences, 7(Suppl 1), S125-S129.",
+    "sourceType": "论文",
+    "sourceUrl": "https://doi.org/10.4103/0975-7406.155870",
+    "keyFinding": "正畸患者50-70%出现白斑，专用清洁工具可降至15%",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "evi-007",
+    "topic": "孕期牙龈炎",
+    "description": "妊娠期牙龈炎发生率约60-75%。雌激素和孕激素水平升高导致牙龈血管通透性增加，对菌斑的炎症反应放大3-5倍。机械清创是唯一安全的治疗方式。",
+    "source": "Wu, M. et al. (2015). 'Relationship between gingival inflammation and pregnancy.' Mediators of Inflammation, 2015, 623427.",
+    "sourceType": "论文",
+    "sourceUrl": "https://doi.org/10.1155/2015/623427",
+    "keyFinding": "孕期牙龈炎发生率60-75%，机械清洁是唯一安全疗法",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "evi-008",
+    "topic": "口臭与社交心理",
+    "description": "调查显示约25-30%的成年人存在持续性口臭，其中约50%的人不自知。口臭与社交焦虑、抑郁评分呈正相关(r=0.42, p<0.001)，严重影响生活质量和人际关系。",
+    "source": "Zaitsu, T. et al. (2011). 'Oral health status and oral health behavior as risk factors for oral malodor.' Oral Surgery, Oral Medicine, Oral Pathology, Oral Radiology, 111(5), 587-593.",
+    "sourceType": "论文",
+    "sourceUrl": "https://doi.org/10.1016/j.tripleo.2011.01.011",
+    "keyFinding": "25-30%成年人有口臭，50%不自知，与社交焦虑显著相关",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "evi-009",
+    "topic": "舌苔清洁的重要性",
+    "description": "舌苔是口臭VSC的最大单一来源(约占60%)。使用舌苔清洁器每日刮舌可使VSC水平降低约75%，效果持续至少12小时。",
+    "source": "Pedrazzi, V. et al. (2004). 'Tongue-cleaning methods: a comparative clinical trial.' Journal of Clinical Periodontology, 31(8), 659-663.",
+    "sourceType": "论文",
+    "sourceUrl": "https://doi.org/10.1111/j.1600-051X.2004.00534.x",
+    "keyFinding": "舌苔占口臭来源60%，每日刮舌可降低VSC 75%",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "evi-010",
+    "topic": "儿童龋病现状",
+    "description": "我国5岁儿童乳牙患龋率高达71.9%，12岁儿童恒牙患龋率为38.5%。窝沟龋占比超过80%，而窝沟恰恰是儿童最难清洁的部位。有效清洁后牙区是预防儿童龋齿的关键。",
+    "source": "《第四次全国口腔健康流行病学调查报告》(2018)，国家卫生健康委员会",
+    "sourceType": "指南",
+    "sourceUrl": "",
+    "keyFinding": "我国5岁儿童71.9%有蛀牙，80%是后牙窝沟龋",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  }
+]

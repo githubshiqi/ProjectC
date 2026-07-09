@@ -1,0 +1,112 @@
+[
+  {
+    "id": "pain-001",
+    "description": "天天刷牙还有口臭",
+    "why": "普通牙刷只能清洁牙齿表面60%的区域，牙缝、后槽牙远中面、舌苔是细菌温床，产生挥发性硫化物(VSC)导致口臭",
+    "productId": "prod-001",
+    "productName": "L Brush",
+    "videoId": "VID-001",
+    "experimentId": "EXP-005",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "pain-002",
+    "description": "智齿总发炎，疼得张不开嘴",
+    "why": "智齿位置靠后且有牙龈瓣覆盖，形成盲袋，食物残渣和细菌积聚导致冠周炎反复发作",
+    "productId": "prod-003",
+    "productName": "C Brush",
+    "videoId": "VID-002",
+    "experimentId": "EXP-001",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "pain-003",
+    "description": "戴牙套后刷牙像打仗，半小时都刷不干净",
+    "why": "托槽和钢丝周围有大量微小缝隙，普通牙刷无法深入，菌斑堆积导致脱矿白斑和牙龈炎",
+    "productId": "prod-001",
+    "productName": "L Brush",
+    "videoId": "VID-003",
+    "experimentId": "EXP-002",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "pain-004",
+    "description": "后槽牙总是蛀，补了又蛀",
+    "why": "后槽牙窝沟深、位置靠后，牙刷难以触及，菌斑长期滞留产酸，导致继发龋高发",
+    "productId": "prod-001",
+    "productName": "L Brush",
+    "videoId": "VID-004",
+    "experimentId": "EXP-003",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "pain-005",
+    "description": "孩子刷牙敷衍，小小年纪就蛀牙",
+    "why": "儿童手部精细动作未发育完全，无法有效清洁后牙区，且缺乏刷牙兴趣和动机",
+    "productId": "prod-004",
+    "productName": "Kids Brush",
+    "videoId": "VID-005",
+    "experimentId": "EXP-004",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "pain-006",
+    "description": "牙缝越来越大，吃什么塞什么",
+    "why": "随年龄增长牙龈萎缩，牙间乳头退缩，牙缝暴露，传统牙签粗大伤龈且无法彻底清洁",
+    "productId": "prod-002",
+    "productName": "I Brush",
+    "videoId": "VID-006",
+    "experimentId": "EXP-006",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "pain-007",
+    "description": "洗牙后没多久又口臭了",
+    "why": "洗牙只能清除龈上结石，牙缝和牙周袋内的菌斑每天都在重新形成，需要日常持续清洁",
+    "productId": "prod-001",
+    "productName": "L Brush",
+    "videoId": "VID-007",
+    "experimentId": "EXP-005",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "pain-008",
+    "description": "孕期牙龈出血严重，不敢刷牙又不能不刷",
+    "why": "孕期激素水平升高(雌激素/孕激素)导致牙龈血管通透性增加，菌斑引起的炎症反应放大3-5倍",
+    "productId": "prod-001",
+    "productName": "L Brush",
+    "videoId": "VID-008",
+    "experimentId": "EXP-007",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "pain-009",
+    "description": "舌苔厚腻，刷舌头恶心又刷不干净",
+    "why": "舌背乳头结构复杂，细菌和脱落上皮细胞积聚形成舌苔，普通牙刷刷舌效果差且易引发呕吐反射",
+    "productId": "prod-005",
+    "productName": "Tongue Cleaner",
+    "videoId": "VID-009",
+    "experimentId": "EXP-008",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "pain-010",
+    "description": "口臭被同事嫌弃，自己却闻不到",
+    "why": "嗅觉适应(Olfactory Adaptation)使人无法感知自身持续气味，口臭在社交距离(1m)已被他人察觉",
+    "productId": "prod-001",
+    "productName": "L Brush",
+    "videoId": "VID-010",
+    "experimentId": "EXP-005",
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z"
+  }
+]

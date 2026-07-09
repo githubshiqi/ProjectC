@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corner Clean — Database Admin</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --sidebar-bg: #161822;
+  --card-bg: #1a1d2e;
+  --border: #2a2d3e;
+  --text: #e0e0e0;
+  --text-muted: #8888aa;
+  --accent: #6c8cff;
+  --accent-hover: #8aa4ff;
+  --danger: #ff6b6b;
+  --danger-hover: #ff4949;
+  --success: #4ecb71;
+  --warning: #f0a040;
+  --radius: 8px;
+  --shadow: 0 2px 12px rgba(0,0,0,.3);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Sidebar ──────────────────────────────── */
+.sidebar {
+  width: 220px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.sidebar-header {
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-header h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: .5px;
+}
+.sidebar-header p {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all .15s;
+  border-left: 3px solid transparent;
+  font-size: 13px;
+}
+.nav-item:hover {
+  background: rgba(255,255,255,.04);
+  color: var(--text);
+}
+.nav-item.active {
+  background: rgba(108,140,255,.1);
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+.nav-item .emoji { font-size: 16px; width: 24px; text-align: center; }
+.nav-item .count { margin-left: auto; font-size: 11px; color: var(--text-muted); background: rgba(255,255,255,.06); border-radius: 10px; padding: 1px 8px; }
+
+/* ── Main ──────────────────────────────────── */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--sidebar-bg);
+}
+.topbar h2 { font-size: 18px; font-weight: 600; }
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.search-input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  width: 220px;
+  outline: none;
+  transition: border-color .2s;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--text-muted); }
+
+.btn {
+  padding: 7px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: var(--danger-hover); }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { background: rgba(255,255,255,.06); }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+
+/* ── Table ─────────────────────────────────── */
+.table-wrap {
+  flex: 1;
+  overflow: auto;
+  padding: 20px 24px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+thead { position: sticky; top: 0; z-index: 1; }
+th {
+  background: #1e2036;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+tr:hover td { background: rgba(255,255,255,.02); }
+td.array-cell { color: var(--warning); }
+td.id-cell { color: var(--text-muted); font-family: monospace; font-size: 11px; }
+td.actions { white-space: nowrap; display: flex; gap: 6px; }
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+.empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+
+/* ── Modal ─────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+  animation: fadeIn .15s;
+}
+.modal {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 680px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  animation: slideUp .2s;
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-header h3 { font-size: 16px; }
+.modal-close {
+  background: none; border: none; color: var(--text-muted);
+  cursor: pointer; font-size: 20px; padding: 4px;
+}
+.modal-close:hover { color: var(--text); }
+.modal-body {
+  flex: 1; overflow-y: auto; padding: 20px;
+}
+.modal-footer {
+  display: flex; gap: 10px; justify-content: flex-end;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+.form-group label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color .2s;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--accent);
+}
+.form-group textarea { min-height: 80px; resize: vertical; }
+.form-group .array-input {
+  display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+}
+.form-group .array-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(108,140,255,.15); color: var(--accent);
+  padding: 2px 8px; border-radius: 12px; font-size: 12px;
+}
+.form-group .array-tag button {
+  background: none; border: none; color: var(--accent);
+  cursor: pointer; font-size: 14px; padding: 0; line-height: 1;
+}
+.form-group .array-tag button:hover { color: var(--danger); }
+.form-group .array-add {
+  display: flex; gap: 6px; margin-top: 6px;
+}
+.form-group .array-add input {
+  flex: 1; padding: 5px 10px; font-size: 12px;
+}
+.form-group .hint {
+  font-size: 11px; color: var(--text-muted); margin-top: 3px;
+}
+
+.json-toggle {
+  font-size: 12px; color: var(--accent); cursor: pointer;
+  margin-bottom: 12px; display: inline-block;
+}
+.json-toggle:hover { text-decoration: underline; }
+.json-editor {
+  width: 100%; min-height: 300px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--success);
+  padding: 12px;
+  border-radius: 6px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  resize: vertical;
+  outline: none;
+}
+.json-editor:focus { border-color: var(--accent); }
+
+/* ── Toast ─────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #fff;
+  z-index: 200;
+  animation: slideUp .2s;
+  box-shadow: var(--shadow);
+}
+.toast-success { background: var(--success); }
+.toast-error { background: var(--danger); }
+
+/* ── Delete confirm ────────────────────────── */
+.confirm-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 150;
+  animation: fadeIn .15s;
+}
+.confirm-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  max-width: 400px;
+  box-shadow: var(--shadow);
+}
+.confirm-box .icon { font-size: 40px; margin-bottom: 12px; }
+.confirm-box h3 { margin-bottom: 8px; }
+.confirm-box p { color: var(--text-muted); font-size: 13px; margin-bottom: 20px; }
+.confirm-box .actions { display: flex; gap: 10px; justify-content: center; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3d4e; }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h1>🪥 Corner Clean</h1>
+    <p>Database Admin</p>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav"></nav>
+</aside>
+
+<!-- Main -->
+<main class="main">
+  <div class="topbar">
+    <h2 id="tableTitle">Brand 品牌</h2>
+    <div class="topbar-actions">
+      <input class="search-input" id="searchInput" placeholder="🔍 搜索..." oninput="renderTable()">
+      <button class="btn btn-primary" onclick="showCreateModal()">+ 新增</button>
+    </div>
+  </div>
+  <div class="table-wrap" id="tableWrap"></div>
+</main>
+
+<script>
+// ─── Table Metadata ────────────────────────────────────────────────────
+const TABLES = [
+  { key:'brand',    label:'Brand 品牌',       emoji:'🏷️' },
+  { key:'products', label:'Products 产品',   emoji:'🪥' },
+  { key:'persona',  label:'Persona 用户画像', emoji:'👤' },
+  { key:'pain',     label:'Pain 痛点',       emoji:'💢' },
+  { key:'evidence', label:'Evidence 证据',    emoji:'📚' },
+  { key:'content',  label:'Content 内容',     emoji:'📝' },
+  { key:'assets',   label:'Assets 素材',      emoji:'🎬' },
+  { key:'tasks',    label:'Tasks 任务',       emoji:'📋' },
+];
+
+const FIELD_LABELS = {
+  brand: { id:'ID', name:'英文名称', nameCN:'中文名称', mission:'使命', vision:'愿景', slogan:'口号', logoConcept:'Logo设计理念', logo:'Logo路径', tone:'品牌语调', values:'品牌价值观', forbiddenPhrases:'禁用话术', keywords:'关键词', createdAt:'创建时间', updatedAt:'更新时间' },
+  products: { id:'ID', category:'产品线', categoryEN:'产品线(EN)', name:'产品名称', variant:'型号/变体', usage:'用途', targetUsers:'目标用户', specifications:'规格', supplier:'供应商', cost:'成本', status:'状态', createdAt:'创建时间', updatedAt:'更新时间' },
+  persona: { id:'ID', name:'姓名', age:'年龄', traits:'特征', problems:'问题', scenarios:'场景', createdAt:'创建时间', updatedAt:'更新时间' },
+  pain: { id:'ID', description:'痛点描述', why:'原因', productId:'关联产品ID', productName:'关联产品', videoId:'视频ID', experimentId:'实验ID', createdAt:'创建时间', updatedAt:'更新时间' },
+  evidence: { id:'ID', topic:'主题', description:'描述', source:'来源', sourceType:'来源类型', sourceUrl:'来源链接', keyFinding:'核心结论', createdAt:'创建时间', updatedAt:'更新时间' },
+  content: { id:'ID', type:'类型', topic:'主题', outline:'大纲', formats:'格式', painId:'关联痛点', evidenceId:'关联证据', productId:'关联产品', status:'状态', createdAt:'创建时间', updatedAt:'更新时间' },
+  assets: { id:'ID', name:'名称', type:'类型', format:'格式', filePath:'文件路径', description:'描述', tags:'标签', productId:'关联产品', createdAt:'创建时间', updatedAt:'更新时间' },
+  tasks: { id:'ID', name:'任务名', description:'描述', productId:'关联产品ID', productName:'关联产品', assignee:'负责人', deadline:'截止日期', status:'状态', notes:'备注', createdAt:'创建时间', updatedAt:'更新时间' },
+};
+
+const FIELD_ORDER = {
+  brand: ['id','name','nameCN','mission','vision','slogan','logoConcept','logo','tone','values','keywords','forbiddenPhrases','createdAt','updatedAt'],
+  products: ['id','category','categoryEN','name','variant','usage','targetUsers','specifications','supplier','cost','status','createdAt','updatedAt'],
+  persona: ['id','name','age','traits','problems','scenarios','createdAt','updatedAt'],
+  pain: ['id','description','why','productId','productName','videoId','experimentId','createdAt','updatedAt'],
+  evidence: ['id','topic','description','keyFinding','source','sourceType','sourceUrl','createdAt','updatedAt'],
+  content: ['id','type','topic','outline','formats','painId','evidenceId','productId','status','createdAt','updatedAt'],
+  assets: ['id','name','type','format','filePath','description','tags','productId','createdAt','updatedAt'],
+  tasks: ['id','name','description','productId','productName','assignee','deadline','status','notes','createdAt','updatedAt'],
+};
+
+const ARRAY_FIELDS = {
+  brand: ['values','keywords','forbiddenPhrases'],
+  products: ['targetUsers'],
+  persona: ['traits','problems','scenarios'],
+  pain: [],
+  evidence: [],
+  content: ['formats'],
+  assets: ['tags'],
+  tasks: [],
+};
+
+const TEXTAREA_FIELDS = {
+  brand: ['mission','vision','tone','logoConcept'],
+  products: ['usage'],
+  persona: [],
+  pain: ['description','why'],
+  evidence: ['description','source','keyFinding'],
+  content: ['outline'],
+  assets: ['description'],
+  tasks: ['description','notes'],
+};
+
+// ─── State ──────────────────────────────────────────────────────────────
+let currentTable = 'brand';
+let records = [];
+let counts = {};
+
+// ─── API ────────────────────────────────────────────────────────────────
+const API = '/api/v1/db';
+
+async function fetchRecords(table) {
+  const res = await fetch(`${API}/${table}`);
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+async function createRecord(table, data) {
+  const res = await fetch(`${API}/${table}`, {
+    method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data)
+  });
+  if (!res.ok) { const err = await res.json(); throw new Error(err.error); }
+  return res.json();
+}
+
+async function updateRecord(table, id, data) {
+  const res = await fetch(`${API}/${table}/${id}`, {
+    method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data)
+  });
+  if (!res.ok) { const err = await res.json(); throw new Error(err.error); }
+  return res.json();
+}
+
+async function deleteRecord(table, id) {
+  const res = await fetch(`${API}/${table}/${id}`, { method: 'DELETE' });
+  if (!res.ok) { const err = await res.json(); throw new Error(err.error); }
+  return res.json();
+}
+
+// ─── Load ───────────────────────────────────────────────────────────────
+async function loadCounts() {
+  for (const t of TABLES) {
+    try {
+      const data = await fetchRecords(t.key);
+      counts[t.key] = data.length;
+    } catch (e) {
+      counts[t.key] = 0;
+    }
+  }
+  renderSidebar();
+}
+
+async function loadTable(table) {
+  currentTable = table;
+  try {
+    records = await fetchRecords(table);
+  } catch (e) {
+    records = [];
+    toast('加载失败: ' + e.message, 'error');
+  }
+  document.getElementById('tableTitle').textContent = TABLES.find(t=>t.key===table)?.label || table;
+  renderSidebar();
+  renderTable();
+}
+
+// ─── Render ─────────────────────────────────────────────────────────────
+function renderSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  nav.innerHTML = TABLES.map(t => `
+    <div class="nav-item ${t.key===currentTable?'active':''}" onclick="loadTable('${t.key}')">
+      <span class="emoji">${t.emoji}</span>
+      <span>${t.label}</span>
+      <span class="count">${counts[t.key]??'-'}</span>
+    </div>
+  `).join('');
+}
+
+function renderTable() {
+  const wrap = document.getElementById('tableWrap');
+  const search = (document.getElementById('searchInput').value || '').toLowerCase();
+  const fields = FIELD_ORDER[currentTable] || [];
+  const labels = FIELD_LABELS[currentTable] || {};
+
+  let filtered = records;
+  if (search) {
+    filtered = records.filter(r =>
+      fields.some(f => {
+        const v = r[f];
+        if (v == null) return false;
+        return String(v).toLowerCase().includes(search);
+      })
+    );
+  }
+
+  if (filtered.length === 0) {
+    wrap.innerHTML = `<div class="empty-state"><div class="icon">📭</div><p>${search ? '没有匹配的记录' : '暂无数据，点击"新增"按钮添加'}</p></div>`;
+    return;
+  }
+
+  // Show only display fields (not all, hide some system fields in compact mode)
+  const displayFields = fields.filter(f => f !== 'createdAt' && f !== 'updatedAt');
+  const allFields = [...displayFields, 'createdAt', 'updatedAt'];
+
+  wrap.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          ${allFields.map(f => `<th>${labels[f]||f}</th>`).join('')}
+          <th style="width:100px">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${filtered.map(r => `
+          <tr>
+            ${allFields.map(f => {
+              const v = r[f];
+              if (f === 'id') return `<td class="id-cell">${v||''}</td>`;
+              if (Array.isArray(v)) return `<td class="array-cell">${v.join(', ')}</td>`;
+              if (v == null || v === '') return '<td style="color:#555">—</td>';
+              return `<td title="${esc(String(v))}">${esc(String(v))}</td>`;
+            }).join('')}
+            <td class="actions">
+              <button class="btn btn-outline btn-sm" onclick="showEditModal('${esc(r.id)}')">✏️</button>
+              <button class="btn btn-danger btn-sm" onclick="confirmDelete('${esc(r.id)}')">🗑</button>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// ─── Modal ──────────────────────────────────────────────────────────────
+let editingId = null;
+let useJsonMode = false;
+
+function showCreateModal() {
+  editingId = null;
+  useJsonMode = false;
+  const record = {};
+  const fields = FIELD_ORDER[currentTable] || [];
+  fields.forEach(f => {
+    if (ARRAY_FIELDS[currentTable]?.includes(f)) record[f] = [];
+    else if (f === 'age') record[f] = 0;
+    else if (f === 'cost') record[f] = 0;
+    else record[f] = '';
+  });
+  showModal('新增记录', record);
+}
+
+function showEditModal(id) {
+  editingId = id;
+  useJsonMode = false;
+  const record = records.find(r => r.id === id);
+  if (!record) return toast('记录未找到', 'error');
+  showModal('编辑记录', JSON.parse(JSON.stringify(record)));
+}
+
+function showModal(title, record) {
+  const fields = FIELD_ORDER[currentTable] || [];
+  const labels = FIELD_LABELS[currentTable] || {};
+  const displayFields = fields.filter(f => f !== 'id' && f !== 'createdAt' && f !== 'updatedAt');
+
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'modalOverlay';
+  overlay.innerHTML = `
+    <div class="modal">
+      <div class="modal-header">
+        <h3>${title}</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <span class="json-toggle" onclick="toggleJsonMode()">🔧 切换到 ${useJsonMode?'表单':'JSON'} 编辑</span>
+        <div id="formFields"></div>
+        <div id="jsonEditor" style="display:none">
+          <textarea class="json-editor" id="jsonText"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal()">取消</button>
+        <button class="btn btn-primary" onclick="saveRecord()">💾 保存</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  overlay._record = record;
+  overlay._displayFields = displayFields;
+  renderFormFields(displayFields, labels, record);
+  document.getElementById('jsonText').value = JSON.stringify(record, null, 2);
+
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+}
+
+function renderFormFields(displayFields, labels, record) {
+  const container = document.getElementById('formFields');
+  const table = currentTable;
+  const arrays = ARRAY_FIELDS[table] || [];
+  const textareas = TEXTAREA_FIELDS[table] || [];
+
+  container.innerHTML = displayFields.map(f => {
+    const label = labels[f] || f;
+    const val = record[f];
+    const isArray = arrays.includes(f);
+    const isTextarea = textareas.includes(f);
+
+    if (isArray) {
+      const arr = Array.isArray(val) ? val : (val ? [val] : []);
+      return `
+        <div class="form-group">
+          <label>${label}</label>
+          <div class="array-input" id="array-${f}">
+            ${arr.map((item, i) => `
+              <span class="array-tag">${esc(String(item))}<button onclick="removeArrayItem('${f}',${i})">×</button></span>
+            `).join('')}
+          </div>
+          <div class="array-add">
+            <input id="array-add-${f}" placeholder="输入后回车添加" onkeydown="if(event.key==='Enter'){addArrayItem('${f}');event.preventDefault()}">
+            <button class="btn btn-outline btn-sm" onclick="addArrayItem('${f}')">+</button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (isTextarea) {
+      return `<div class="form-group"><label>${label}</label><textarea id="field-${f}" rows="3">${esc(String(val??''))}</textarea></div>`;
+    }
+
+    return `<div class="form-group"><label>${label}</label><input id="field-${f}" value="${esc(String(val??''))}"></div>`;
+  }).join('');
+
+  // Store array data on container
+  container._arrayData = {};
+  arrays.forEach(f => {
+    container._arrayData[f] = Array.isArray(record[f]) ? [...record[f]] : (record[f] ? [record[f]] : []);
+  });
+}
+
+function toggleJsonMode() {
+  useJsonMode = !useJsonMode;
+  document.getElementById('formFields').style.display = useJsonMode ? 'none' : 'block';
+  document.getElementById('jsonEditor').style.display = useJsonMode ? 'block' : 'none';
+  document.querySelector('.json-toggle').textContent = `🔧 切换到 ${useJsonMode?'表单':'JSON'} 编辑`;
+
+  if (!useJsonMode) {
+    // Parse JSON back to form
+    try {
+      const data = JSON.parse(document.getElementById('jsonText').value);
+      const overlay = document.getElementById('modalOverlay');
+      overlay._record = data;
+      renderFormFields(overlay._displayFields, FIELD_LABELS[currentTable]||{}, data);
+    } catch (e) {
+      toast('JSON 格式错误', 'error');
+      useJsonMode = true;
+      document.getElementById('formFields').style.display = 'none';
+      document.getElementById('jsonEditor').style.display = 'block';
+    }
+  }
+}
+
+function addArrayItem(field) {
+  const input = document.getElementById(`array-add-${field}`);
+  const val = input.value.trim();
+  if (!val) return;
+  const container = document.getElementById('formFields');
+  if (!container._arrayData[field]) container._arrayData[field] = [];
+  container._arrayData[field].push(val);
+  input.value = '';
+  const overlay = document.getElementById('modalOverlay');
+  overlay._record[field] = container._arrayData[field];
+  renderFormFields(overlay._displayFields, FIELD_LABELS[currentTable]||{}, overlay._record);
+}
+
+function removeArrayItem(field, index) {
+  const container = document.getElementById('formFields');
+  if (!container._arrayData[field]) return;
+  container._arrayData[field].splice(index, 1);
+  const overlay = document.getElementById('modalOverlay');
+  overlay._record[field] = container._arrayData[field];
+  renderFormFields(overlay._displayFields, FIELD_LABELS[currentTable]||{}, overlay._record);
+}
+
+function closeModal() {
+  const overlay = document.getElementById('modalOverlay');
+  if (overlay) overlay.remove();
+}
+
+async function saveRecord() {
+  const overlay = document.getElementById('modalOverlay');
+  if (!overlay) return;
+
+  let data;
+  if (useJsonMode) {
+    try {
+      data = JSON.parse(document.getElementById('jsonText').value);
+    } catch (e) {
+      return toast('JSON 格式错误', 'error');
+    }
+  } else {
+    data = {};
+    const fields = overlay._displayFields;
+    const arrays = ARRAY_FIELDS[currentTable] || [];
+    fields.forEach(f => {
+      if (arrays.includes(f)) {
+        const container = document.getElementById('formFields');
+        data[f] = container._arrayData?.[f] || [];
+      } else {
+        const el = document.getElementById(`field-${f}`);
+        if (el) {
+          let val = el.value;
+          if (f === 'age') val = parseInt(val) || 0;
+          if (f === 'cost') val = parseFloat(val) || 0;
+          data[f] = val;
+        }
+      }
+    });
+  }
+
+  // Clean: remove id/createdAt/updatedAt from data
+  delete data.id;
+  delete data.createdAt;
+  delete data.updatedAt;
+
+  try {
+    if (editingId) {
+      await updateRecord(currentTable, editingId, data);
+      toast('✅ 更新成功');
+    } else {
+      await createRecord(currentTable, data);
+      toast('✅ 新增成功');
+    }
+    closeModal();
+    await loadTable(currentTable);
+    await loadCounts();
+  } catch (e) {
+    toast('❌ 保存失败: ' + e.message, 'error');
+  }
+}
+
+// ─── Delete ─────────────────────────────────────────────────────────────
+function confirmDelete(id) {
+  const record = records.find(r => r.id === id);
+  const name = record?.name || record?.topic || record?.description || id;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'confirm-overlay';
+  overlay.id = 'confirmOverlay';
+  overlay.innerHTML = `
+    <div class="confirm-box">
+      <div class="icon">⚠️</div>
+      <h3>确认删除？</h3>
+      <p>将永久删除「${esc(String(name))}」<br>此操作不可恢复</p>
+      <div class="actions">
+        <button class="btn btn-outline" onclick="document.getElementById('confirmOverlay').remove()">取消</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">确认删除</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+    try {
+      await deleteRecord(currentTable, id);
+      toast('🗑 已删除');
+      overlay.remove();
+      await loadTable(currentTable);
+      await loadCounts();
+    } catch (e) {
+      toast('❌ 删除失败: ' + e.message, 'error');
+    }
+  });
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+}
+
+// ─── Toast ──────────────────────────────────────────────────────────────
+function toast(msg, type='success') {
+  const el = document.createElement('div');
+  el.className = `toast toast-${type}`;
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2500);
+}
+
+// ─── Helpers ────────────────────────────────────────────────────────────
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ─── Init ───────────────────────────────────────────────────────────────
+loadCounts().then(() => loadTable('brand'));
+</script>
+</body>
+</html>
