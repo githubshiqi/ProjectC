@@ -82,6 +82,10 @@ body {
 }
 .nav-item .emoji { font-size: 16px; width: 24px; text-align: center; }
 .nav-item .count { margin-left: auto; font-size: 11px; color: var(--text-muted); background: rgba(255,255,255,.06); border-radius: 10px; padding: 1px 8px; }
+.nav-item .chevron { font-size: 10px; margin-left: 4px; color: var(--text-muted); }
+.nav-parent { font-weight: 600; }
+.nav-child { padding-left: 48px; font-size: 12px; }
+.nav-child .emoji { font-size: 14px; }
 
 /* ── Main ──────────────────────────────────── */
 .main {
@@ -371,18 +375,28 @@ td.actions { white-space: nowrap; display: flex; gap: 6px; }
 <script>
 // ─── Table Metadata ────────────────────────────────────────────────────
 const TABLES = [
-  { key:'brand',    label:'Brand 品牌',       emoji:'🏷️' },
-  { key:'products', label:'Products 产品',   emoji:'🪥' },
-  { key:'persona',  label:'Persona 用户画像', emoji:'👤' },
-  { key:'pain',     label:'Pain 痛点',       emoji:'💢' },
-  { key:'evidence', label:'Evidence 证据',    emoji:'📚' },
-  { key:'content',  label:'Content 内容',     emoji:'📝' },
-  { key:'assets',   label:'Assets 素材',      emoji:'🎬' },
-  { key:'tasks',    label:'Tasks 任务',       emoji:'📋' },
+  { key:'brand',         label:'Brand 品牌',         emoji:'🏷️', children: [
+    { key:'brand',            label:'品牌列表',       emoji:'🏷️' },
+    { key:'brand-tone',       label:'品牌语调',       emoji:'💬' },
+    { key:'brand-values',     label:'品牌价值观',     emoji:'💎' },
+    { key:'brand-keywords',   label:'关键词',         emoji:'🔑' },
+    { key:'brand-forbidden',  label:'禁用话术',       emoji:'🚫' },
+  ]},
+  { key:'products',      label:'Products 产品',      emoji:'🪥' },
+  { key:'persona',       label:'Persona 用户画像',    emoji:'👤' },
+  { key:'pain',          label:'Pain 痛点',          emoji:'💢' },
+  { key:'evidence',      label:'Evidence 证据',       emoji:'📚' },
+  { key:'content',       label:'Content 内容',        emoji:'📝' },
+  { key:'assets',        label:'Assets 素材',         emoji:'🎬' },
+  { key:'tasks',         label:'Tasks 任务',          emoji:'📋' },
 ];
 
 const FIELD_LABELS = {
   brand: { id:'ID', name:'英文名称', nameCN:'中文名称', mission:'使命', vision:'愿景', slogan:'口号', logoConcept:'Logo设计理念', logo:'Logo路径', tone:'品牌语调', values:'品牌价值观', forbiddenPhrases:'禁用话术', keywords:'关键词', createdAt:'创建时间', updatedAt:'更新时间' },
+  'brand-tone':    { id:'ID', brandId:'品牌ID', content:'语调描述', createdAt:'创建时间', updatedAt:'更新时间' },
+  'brand-values':  { id:'ID', brandId:'品牌ID', value:'价值观', sortOrder:'排序', createdAt:'创建时间', updatedAt:'更新时间' },
+  'brand-keywords':  { id:'ID', brandId:'品牌ID', content:'关键词', createdAt:'创建时间', updatedAt:'更新时间' },
+  'brand-forbidden': { id:'ID', brandId:'品牌ID', content:'禁用话术', createdAt:'创建时间', updatedAt:'更新时间' },
   products: { id:'ID', category:'产品线', categoryEN:'产品线(EN)', name:'产品名称', variant:'型号/变体', usage:'用途', targetUsers:'目标用户', specifications:'规格', supplier:'供应商', cost:'成本', status:'状态', createdAt:'创建时间', updatedAt:'更新时间' },
   persona: { id:'ID', name:'姓名', age:'年龄', traits:'特征', problems:'问题', scenarios:'场景', createdAt:'创建时间', updatedAt:'更新时间' },
   pain: { id:'ID', description:'痛点描述', why:'原因', productId:'关联产品ID', productName:'关联产品', videoId:'视频ID', experimentId:'实验ID', createdAt:'创建时间', updatedAt:'更新时间' },
@@ -394,6 +408,10 @@ const FIELD_LABELS = {
 
 const FIELD_ORDER = {
   brand: ['id','name','nameCN','mission','vision','slogan','logoConcept','logo','tone','values','keywords','forbiddenPhrases','createdAt','updatedAt'],
+  'brand-tone':    ['id','brandId','content','createdAt','updatedAt'],
+  'brand-values':  ['id','brandId','value','sortOrder','createdAt','updatedAt'],
+  'brand-keywords':  ['id','brandId','content','createdAt','updatedAt'],
+  'brand-forbidden': ['id','brandId','content','createdAt','updatedAt'],
   products: ['id','category','categoryEN','name','variant','usage','targetUsers','specifications','supplier','cost','status','createdAt','updatedAt'],
   persona: ['id','name','age','traits','problems','scenarios','createdAt','updatedAt'],
   pain: ['id','description','why','productId','productName','videoId','experimentId','createdAt','updatedAt'],
@@ -405,6 +423,10 @@ const FIELD_ORDER = {
 
 const ARRAY_FIELDS = {
   brand: ['values','keywords','forbiddenPhrases'],
+  'brand-tone': [],
+  'brand-values': [],
+  'brand-keywords': [],
+  'brand-forbidden': [],
   products: ['targetUsers'],
   persona: ['traits','problems','scenarios'],
   pain: [],
@@ -416,6 +438,10 @@ const ARRAY_FIELDS = {
 
 const TEXTAREA_FIELDS = {
   brand: ['mission','vision','tone','logoConcept'],
+  'brand-tone': ['content'],
+  'brand-values': [],
+  'brand-keywords': [],
+  'brand-forbidden': [],
   products: ['usage'],
   persona: [],
   pain: ['description','why'],
@@ -429,6 +455,7 @@ const TEXTAREA_FIELDS = {
 let currentTable = 'brand';
 let records = [];
 let counts = {};
+let expanded = { brand: true }; // brand expanded by default
 
 // ─── API ────────────────────────────────────────────────────────────────
 const API = '/api/v1/db';
@@ -463,7 +490,8 @@ async function deleteRecord(table, id) {
 
 // ─── Load ───────────────────────────────────────────────────────────────
 async function loadCounts() {
-  for (const t of TABLES) {
+  const allTables = TABLES.flatMap(t => t.children ? [t, ...t.children] : [t]);
+  for (const t of allTables) {
     try {
       const data = await fetchRecords(t.key);
       counts[t.key] = data.length;
@@ -474,7 +502,15 @@ async function loadCounts() {
   renderSidebar();
 }
 
-async function loadTable(table) {
+async function loadTable(table, isChild) {
+  if (!isChild) {
+    const parent = TABLES.find(t => t.key === table && t.children);
+    if (parent) {
+      expanded[table] = !expanded[table];
+      renderSidebar();
+      return;
+    }
+  }
   currentTable = table;
   try {
     records = await fetchRecords(table);
@@ -482,21 +518,54 @@ async function loadTable(table) {
     records = [];
     toast('加载失败: ' + e.message, 'error');
   }
-  document.getElementById('tableTitle').textContent = TABLES.find(t=>t.key===table)?.label || table;
+  document.getElementById('tableTitle').textContent = getTableLabel(table);
   renderSidebar();
   renderTable();
+}
+
+function getTableLabel(key) {
+  for (const t of TABLES) {
+    if (t.key === key) return t.label;
+    if (t.children) {
+      const c = t.children.find(c => c.key === key);
+      if (c) return c.label;
+    }
+  }
+  return key;
 }
 
 // ─── Render ─────────────────────────────────────────────────────────────
 function renderSidebar() {
   const nav = document.getElementById('sidebarNav');
-  nav.innerHTML = TABLES.map(t => `
-    <div class="nav-item ${t.key===currentTable?'active':''}" onclick="loadTable('${t.key}')">
-      <span class="emoji">${t.emoji}</span>
-      <span>${t.label}</span>
-      <span class="count">${counts[t.key]??'-'}</span>
-    </div>
-  `).join('');
+  let html = '';
+  for (const t of TABLES) {
+    if (t.children) {
+      const isExpanded = expanded[t.key];
+      const isActive = t.key === currentTable || t.children.some(c => c.key === currentTable);
+      html += `<div class="nav-item nav-parent ${isActive?'active':''}" onclick="loadTable('${t.key}')">
+        <span class="emoji">${t.emoji}</span>
+        <span>${t.label}</span>
+        <span class="count">${counts[t.key]??'-'}</span>
+        <span class="chevron">${isExpanded?'▾':'▸'}</span>
+      </div>`;
+      if (isExpanded) {
+        for (const c of t.children) {
+          html += `<div class="nav-item nav-child ${c.key===currentTable?'active':''}" onclick="event.stopPropagation();loadTable('${c.key}', true)">
+            <span class="emoji">${c.emoji}</span>
+            <span>${c.label}</span>
+            <span class="count">${counts[c.key]??'-'}</span>
+          </div>`;
+        }
+      }
+    } else {
+      html += `<div class="nav-item ${t.key===currentTable?'active':''}" onclick="loadTable('${t.key}')">
+        <span class="emoji">${t.emoji}</span>
+        <span>${t.label}</span>
+        <span class="count">${counts[t.key]??'-'}</span>
+      </div>`;
+    }
+  }
+  nav.innerHTML = html;
 }
 
 function renderTable() {

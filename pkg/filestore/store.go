@@ -234,3 +234,91 @@ func (s *Store) SaveTasks(records []Task) error {
 	}
 	return s.WriteAll("tasks.json", data)
 }
+
+// ── BrandTone ─────────────────────────────────
+
+func (s *Store) GetBrandTones() ([]BrandTone, error) {
+	data, err := s.ReadAll("brand-tone.json")
+	if err != nil {
+		return nil, fmt.Errorf("read brand-tone: %w", err)
+	}
+	var records []BrandTone
+	if err := json.Unmarshal(data, &records); err != nil {
+		return nil, fmt.Errorf("unmarshal brand-tone: %w", err)
+	}
+	return records, nil
+}
+
+func (s *Store) SaveBrandTones(records []BrandTone) error {
+	data, err := json.MarshalIndent(records, "", "  ")
+	if err != nil {
+		return fmt.Errorf("marshal brand-tone: %w", err)
+	}
+	return s.WriteAll("brand-tone.json", data)
+}
+
+// ── BrandValue ────────────────────────────────
+
+func (s *Store) GetBrandValues() ([]BrandValue, error) {
+	data, err := s.ReadAll("brand-values.json")
+	if err != nil {
+		return nil, fmt.Errorf("read brand-values: %w", err)
+	}
+	var records []BrandValue
+	if err := json.Unmarshal(data, &records); err != nil {
+		return nil, fmt.Errorf("unmarshal brand-values: %w", err)
+	}
+	return records, nil
+}
+
+func (s *Store) SaveBrandValues(records []BrandValue) error {
+	data, err := json.MarshalIndent(records, "", "  ")
+	if err != nil {
+		return fmt.Errorf("marshal brand-values: %w", err)
+	}
+	return s.WriteAll("brand-values.json", data)
+}
+
+// ── BrandKeyword ──────────────────────────────
+
+func (s *Store) GetBrandKeywords() ([]BrandKeyword, error) {
+	data, err := s.ReadAll("brand-keywords.json")
+	if err != nil {
+		return nil, fmt.Errorf("read brand-keywords: %w", err)
+	}
+	var records []BrandKeyword
+	if err := json.Unmarshal(data, &records); err != nil {
+		return nil, fmt.Errorf("unmarshal brand-keywords: %w", err)
+	}
+	return records, nil
+}
+
+func (s *Store) SaveBrandKeywords(records []BrandKeyword) error {
+	data, err := json.MarshalIndent(records, "", "  ")
+	if err != nil {
+		return fmt.Errorf("marshal brand-keywords: %w", err)
+	}
+	return s.WriteAll("brand-keywords.json", data)
+}
+
+// ── BrandForbidden ─────────────────────────────
+
+func (s *Store) GetBrandForbiddens() ([]BrandForbidden, error) {
+	data, err := s.ReadAll("brand-forbidden.json")
+	if err != nil {
+		return nil, fmt.Errorf("read brand-forbidden: %w", err)
+	}
+	var records []BrandForbidden
+	if err := json.Unmarshal(data, &records); err != nil {
+		return nil, fmt.Errorf("unmarshal brand-forbidden: %w", err)
+	}
+	return records, nil
+}
+
+func (s *Store) SaveBrandForbiddens(records []BrandForbidden) error {
+	data, err := json.MarshalIndent(records, "", "  ")
+	if err != nil {
+		return fmt.Errorf("marshal brand-forbidden: %w", err)
+	}
+	return s.WriteAll("brand-forbidden.json", data)
+}

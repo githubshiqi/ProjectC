@@ -108,5 +108,170 @@
     "experimentId": "EXP-005",
     "createdAt": "2026-06-01T00:00:00Z",
     "updatedAt": "2026-06-01T00:00:00Z"
+  },
+  {
+    "id": "pain-011",
+    "description": "刷牙时间够了，但效果不好",
+    "why": "用户把“刷牙时间”误认为“清洁效果”。实际上：\n刷不到的位置，错误角度，后牙覆盖不足，覆盖率比时间更重要。",
+    "productId": "prod-001",
+    "productName": "L Brush",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-23T16:57:55+08:00",
+    "updatedAt": "2026-07-23T16:58:32+08:00"
+  },
+  {
+    "id": "pain-012",
+    "description": "普通牙刷刷头太大，后牙区域不灵活",
+    "why": "深层原因\n普通牙刷设计目标：覆盖大面积牙面。\n\n但是：后牙空间小。\n\n尤其：智齿附近，口腔深处操作困难。",
+    "productId": "prod-003",
+    "productName": "微缩型牙刷",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-23T17:00:25+08:00",
+    "updatedAt": "2026-07-23T17:00:52+08:00"
+  },
+  {
+    "id": "pain-013",
+    "description": "刷牙时容易恶心，后面的牙不敢刷",
+    "why": "深层原因，后牙位置：接近咽喉，刷头进入太深容易刺激，用户因此主动避开。",
+    "productId": "prod-003",
+    "productName": "微缩型牙刷",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-23T17:09:17+08:00",
+    "updatedAt": "2026-07-23T17:09:17+08:00"
+  },
+  {
+    "id": "pain-014",
+    "description": "子刷牙看似认真，其实只是刷前面",
+    "why": "儿童特点：手部控制能力不足，后牙窝沟复杂，不知道重点区域。",
+    "productId": "prod-010",
+    "productName": "儿童牙刷-扁平型",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-23T17:17:01+08:00",
+    "updatedAt": "2026-07-23T17:17:46+08:00"
+  },
+  {
+    "id": "pain-015",
+    "description": "饭后没有条件及时漱口或者刷牙，只能忍受口腔不舒服",
+    "why": "职场环境：办公室午休时间短，吃完饭赶着睡觉，牙齿清洁草草了事。出差时候环境陌生不具备清洁条件，经常出差饭后还是要及时做口腔清洁。",
+    "productId": "",
+    "productName": "",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-23T17:26:29+08:00",
+    "updatedAt": "2026-07-23T17:26:29+08:00"
+  },
+  {
+    "id": "pain-016",
+    "description": "轻人忽视牙齿健康，因为没有明显疼痛",
+    "why": "蛀牙和牙齿痛不是一天形成，而是因为不良习惯慢慢形成的。年轻人没有接受过口腔健康的系统教育，没有形成良好的清洁习惯，健康问题存在：延迟性。很多问题：早期没有感觉。",
+    "productId": "",
+    "productName": "",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-23T17:29:46+08:00",
+    "updatedAt": "2026-07-23T17:29:46+08:00"
+  },
+  {
+    "id": "pain-017",
+    "description": "洗牙后才发现自己长期忽略死角",
+    "why": "牙齿不整齐，或者刷牙习惯不好，某天去洗牙医生告知才发现很多地方没刷到，有厚厚的牙结石。",
+    "productId": "",
+    "productName": "",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-23T17:31:18+08:00",
+    "updatedAt": "2026-07-23T17:31:18+08:00"
+  },
+  {
+    "id": "pain-018",
+    "description": "使用牙线困难，坚持不了",
+    "why": "知道用牙线好，但是太麻烦了，用得少，也没有科学正确的用。",
+    "productId": "",
+    "productName": "",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-23T17:33:24+08:00",
+    "updatedAt": "2026-07-23T17:33:24+08:00"
+  },
+  {
+    "id": "pain-019",
+    "description": "喜欢吃粉粉的苹果，吃脆苹果容易牙龈出血",
+    "why": "平时刷牙只刷牙齿，没有刷到牙齿和牙龈的边缘，食物残留容易导致结石，受到刺激就容易牙龈出血。",
+    "productId": "",
+    "productName": "",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-23T17:37:04+08:00",
+    "updatedAt": "2026-07-23T17:37:04+08:00"
+  },
+  {
+    "id": "pain-020",
+    "description": "午饭后只用牙签或牙线草草清洁， 午睡睡醒后容易口臭，扁桃体结石掉落频率也增加。",
+    "why": "",
+    "productId": "",
+    "productName": "",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-23T17:40:19+08:00",
+    "updatedAt": "2026-07-23T17:40:48+08:00"
+  },
+  {
+    "id": "pain-021",
+    "description": "用了电动牙刷后觉得刷得比以前干净不会有蛀牙，结果蛀牙还是日期而至",
+    "why": "电动牙刷用对了会提高刷清洁力度和范围，但是电动也刷也有刷不大的地方，比如第二磨牙背光侧，大牙牙缝，不正出的牙齿缝隙，这些地方需要特殊的清洁工具。",
+    "productId": "prod-002",
+    "productName": "",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-24T14:59:34+08:00",
+    "updatedAt": "2026-07-24T14:59:34+08:00"
+  },
+  {
+    "id": "pain-022",
+    "description": "认真刷牙但还是容易有牙结石",
+    "why": "有些人刷牙只关注牙齿本身，而忽略了牙齿边沿，牙齿和牙龈结合处，这些地方清洁不到位容易长出牙结石。",
+    "productId": "",
+    "productName": "",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-24T15:01:29+08:00",
+    "updatedAt": "2026-07-24T15:01:29+08:00"
+  },
+  {
+    "id": "pain-023",
+    "description": "常见刷牙方式误区和痛点",
+    "why": "\n时长凑数，草草收尾\n看似刷 2 分钟，重点只刷门牙；后牙区一带而过，主力磨牙清洁严重缩水\n\n只刷牙齿外侧，忽略舌侧面\n下前牙内侧是牙结石最高发位置，很多年轻人常年不认真清洁。\n\n虎牙和前磨牙口腔内侧凹陷位：\n虎牙和前磨牙口应该大小不同，连接处容易出现凹陷，特别是口腔内侧位置",
+    "productId": "",
+    "productName": "",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-24T17:20:38+08:00",
+    "updatedAt": "2026-07-24T17:20:38+08:00"
+  },
+  {
+    "id": "pain-024",
+    "description": "吃冰冷的东西容易牙酸",
+    "why": "牙齿对冷东西敏感，已经是高级预警，通常已经有牙齿问题，尽快牙科诊所或牙科医院检查",
+    "productId": "",
+    "productName": "",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-24T17:22:59+08:00",
+    "updatedAt": "2026-07-24T17:22:59+08:00"
+  },
+  {
+    "id": "pain-025",
+    "description": "张口幅度有限、脸颊软组织阻碍后牙清洁",
+    "why": "刷上颌后牙很多人习惯大张嘴，反而挤压口腔空间；不知道侧头、拉开嘴角的正确姿势，长期清洁打折。\n",
+    "productId": "",
+    "productName": "",
+    "videoId": "",
+    "experimentId": "",
+    "createdAt": "2026-07-24T17:24:19+08:00",
+    "updatedAt": "2026-07-24T17:24:19+08:00"
   }
 ]

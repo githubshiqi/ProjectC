@@ -23,6 +23,45 @@ type Brand struct {
 	UpdatedAt        string   `json:"updatedAt"`
 }
 
+// ── Brand sub-tables ─────────────────────────
+
+// BrandTone — 品牌语调（独立可编辑单条记录）
+type BrandTone struct {
+	ID        string `json:"id"`
+	BrandID   string `json:"brandId"`
+	Content   string `json:"content"` // 语调描述
+	CreatedAt string `json:"createdAt"`
+	UpdatedAt string `json:"updatedAt"`
+}
+
+// BrandValue — 品牌价值观（每条一个价值观）
+type BrandValue struct {
+	ID        string `json:"id"`
+	BrandID   string `json:"brandId"`
+	Value     string `json:"value"` // 价值观内容
+	SortOrder int    `json:"sortOrder"`
+	CreatedAt string `json:"createdAt"`
+	UpdatedAt string `json:"updatedAt"`
+}
+
+// BrandKeyword — 品牌关键词
+type BrandKeyword struct {
+	ID        string `json:"id"`
+	BrandID   string `json:"brandId"`
+	Content   string `json:"content"`
+	CreatedAt string `json:"createdAt"`
+	UpdatedAt string `json:"updatedAt"`
+}
+
+// BrandForbidden — 禁用话术
+type BrandForbidden struct {
+	ID        string `json:"id"`
+	BrandID   string `json:"brandId"`
+	Content   string `json:"content"`
+	CreatedAt string `json:"createdAt"`
+	UpdatedAt string `json:"updatedAt"`
+}
+
 // ──────────────────────────────────────────────
 // Database 2: Products
 // ──────────────────────────────────────────────

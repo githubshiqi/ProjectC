@@ -1,0 +1,65 @@
+[
+  {
+    "id": "keyword-001",
+    "brandId": "brand-001",
+    "content": "缝隙清洁",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "keyword-002",
+    "brandId": "brand-001",
+    "content": "后槽牙",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "keyword-003",
+    "brandId": "brand-001",
+    "content": "牙缝刷",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "keyword-004",
+    "brandId": "brand-001",
+    "content": "口腔盲区",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "keyword-005",
+    "brandId": "brand-001",
+    "content": "智齿清洁",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "keyword-006",
+    "brandId": "brand-001",
+    "content": "牙套清洁",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "keyword-007",
+    "brandId": "brand-001",
+    "content": "口臭",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "keyword-008",
+    "brandId": "brand-001",
+    "content": "牙菌斑",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "keyword-009",
+    "brandId": "",
+    "content": "360度无死角清洁",
+    "createdAt": "2026-07-10T17:34:07+08:00",
+    "updatedAt": "2026-07-10T17:34:07+08:00"
+  }
+]

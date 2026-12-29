@@ -1,0 +1,58 @@
+[
+  {
+    "id": "forbidden-001",
+    "brandId": "brand-001",
+    "content": "包治",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "forbidden-002",
+    "brandId": "brand-001",
+    "content": "100%有效",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "forbidden-003",
+    "brandId": "brand-001",
+    "content": "绝对不",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "forbidden-004",
+    "brandId": "brand-001",
+    "content": "根治",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "forbidden-005",
+    "brandId": "brand-001",
+    "content": "史上最强",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "forbidden-006",
+    "brandId": "brand-001",
+    "content": "碾压",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "forbidden-007",
+    "brandId": "brand-001",
+    "content": "吊打",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-10T00:00:00Z"
+  },
+  {
+    "id": "forbidden-008",
+    "brandId": "",
+    "content": "最",
+    "createdAt": "2026-07-10T17:34:07+08:00",
+    "updatedAt": "2026-07-10T17:34:07+08:00"
+  }
+]

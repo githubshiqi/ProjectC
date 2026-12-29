@@ -1,0 +1,42 @@
+[
+  {
+    "id": "value-001",
+    "brandId": "brand-001",
+    "value": "真实",
+    "sortOrder": 1,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-09T00:00:00Z"
+  },
+  {
+    "id": "value-002",
+    "brandId": "brand-001",
+    "value": "专业",
+    "sortOrder": 2,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-09T00:00:00Z"
+  },
+  {
+    "id": "value-003",
+    "brandId": "brand-001",
+    "value": "社会价值",
+    "sortOrder": 3,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-09T00:00:00Z"
+  },
+  {
+    "id": "value-004",
+    "brandId": "brand-001",
+    "value": "实验验证",
+    "sortOrder": 4,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-09T00:00:00Z"
+  },
+  {
+    "id": "value-005",
+    "brandId": "brand-001",
+    "value": "简单有效",
+    "sortOrder": 5,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-07-09T00:00:00Z"
+  }
+]

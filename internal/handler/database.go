@@ -107,6 +107,139 @@ func (h *DatabaseHandler) registerTables() {
 		},
 	}
 
+
+	// ── BrandTone ──────────────────────────────
+	h.registry["brand-tone"] = TableOps{
+		List: func() ([]map[string]interface{}, error) {
+			records, err := h.store.GetBrandTones()
+			return toMaps(records), err
+		},
+		Get: func(id string) (map[string]interface{}, bool, error) {
+			records, err := h.store.GetBrandTones()
+			if err != nil { return nil, false, err }
+			for _, r := range records { if r.ID == id { return toMap(r), true, nil } }
+			return nil, false, nil
+		},
+		Create: func(data map[string]interface{}) error {
+			records, err := h.store.GetBrandTones()
+			if err != nil { return err }
+			t := filestore.BrandTone{}; fromMap(data, &t)
+			t.ID = genID("tone", len(records)); t.CreatedAt = now(); t.UpdatedAt = now()
+			return h.store.SaveBrandTones(append(records, t))
+		},
+		Update: func(id string, data map[string]interface{}) error {
+			records, err := h.store.GetBrandTones()
+			if err != nil { return err }
+			for i, r := range records { if r.ID == id { fromMap(data, &records[i]); records[i].ID = id; records[i].UpdatedAt = now(); return h.store.SaveBrandTones(records) } }
+			return fmt.Errorf("brand tone not found: %s", id)
+		},
+		Delete: func(id string) error {
+			records, err := h.store.GetBrandTones()
+			if err != nil { return err }
+			for i, r := range records { if r.ID == id { return h.store.SaveBrandTones(append(records[:i], records[i+1:]...)) } }
+			return fmt.Errorf("brand tone not found: %s", id)
+		},
+	}
+
+	// ── BrandValues ────────────────────────────
+	h.registry["brand-values"] = TableOps{
+		List: func() ([]map[string]interface{}, error) {
+			records, err := h.store.GetBrandValues()
+			return toMaps(records), err
+		},
+		Get: func(id string) (map[string]interface{}, bool, error) {
+			records, err := h.store.GetBrandValues()
+			if err != nil { return nil, false, err }
+			for _, r := range records { if r.ID == id { return toMap(r), true, nil } }
+			return nil, false, nil
+		},
+		Create: func(data map[string]interface{}) error {
+			records, err := h.store.GetBrandValues()
+			if err != nil { return err }
+			v := filestore.BrandValue{}; fromMap(data, &v)
+			v.ID = genID("value", len(records)); v.CreatedAt = now(); v.UpdatedAt = now()
+			return h.store.SaveBrandValues(append(records, v))
+		},
+		Update: func(id string, data map[string]interface{}) error {
+			records, err := h.store.GetBrandValues()
+			if err != nil { return err }
+			for i, r := range records { if r.ID == id { fromMap(data, &records[i]); records[i].ID = id; records[i].UpdatedAt = now(); return h.store.SaveBrandValues(records) } }
+			return fmt.Errorf("brand value not found: %s", id)
+		},
+		Delete: func(id string) error {
+			records, err := h.store.GetBrandValues()
+			if err != nil { return err }
+			for i, r := range records { if r.ID == id { return h.store.SaveBrandValues(append(records[:i], records[i+1:]...)) } }
+			return fmt.Errorf("brand value not found: %s", id)
+		},
+	}
+
+	// ── BrandKeywords ───────────────────────────
+	h.registry["brand-keywords"] = TableOps{
+		List: func() ([]map[string]interface{}, error) {
+			records, err := h.store.GetBrandKeywords()
+			return toMaps(records), err
+		},
+		Get: func(id string) (map[string]interface{}, bool, error) {
+			records, err := h.store.GetBrandKeywords()
+			if err != nil { return nil, false, err }
+			for _, r := range records { if r.ID == id { return toMap(r), true, nil } }
+			return nil, false, nil
+		},
+		Create: func(data map[string]interface{}) error {
+			records, err := h.store.GetBrandKeywords()
+			if err != nil { return err }
+			k := filestore.BrandKeyword{}; fromMap(data, &k)
+			k.ID = genID("keyword", len(records)); k.CreatedAt = now(); k.UpdatedAt = now()
+			return h.store.SaveBrandKeywords(append(records, k))
+		},
+		Update: func(id string, data map[string]interface{}) error {
+			records, err := h.store.GetBrandKeywords()
+			if err != nil { return err }
+			for i, r := range records { if r.ID == id { fromMap(data, &records[i]); records[i].ID = id; records[i].UpdatedAt = now(); return h.store.SaveBrandKeywords(records) } }
+			return fmt.Errorf("keyword not found: %s", id)
+		},
+		Delete: func(id string) error {
+			records, err := h.store.GetBrandKeywords()
+			if err != nil { return err }
+			for i, r := range records { if r.ID == id { return h.store.SaveBrandKeywords(append(records[:i], records[i+1:]...)) } }
+			return fmt.Errorf("keyword not found: %s", id)
+		},
+	}
+
+	// ── BrandForbidden ──────────────────────────
+	h.registry["brand-forbidden"] = TableOps{
+		List: func() ([]map[string]interface{}, error) {
+			records, err := h.store.GetBrandForbiddens()
+			return toMaps(records), err
+		},
+		Get: func(id string) (map[string]interface{}, bool, error) {
+			records, err := h.store.GetBrandForbiddens()
+			if err != nil { return nil, false, err }
+			for _, r := range records { if r.ID == id { return toMap(r), true, nil } }
+			return nil, false, nil
+		},
+		Create: func(data map[string]interface{}) error {
+			records, err := h.store.GetBrandForbiddens()
+			if err != nil { return err }
+			f := filestore.BrandForbidden{}; fromMap(data, &f)
+			f.ID = genID("forbidden", len(records)); f.CreatedAt = now(); f.UpdatedAt = now()
+			return h.store.SaveBrandForbiddens(append(records, f))
+		},
+		Update: func(id string, data map[string]interface{}) error {
+			records, err := h.store.GetBrandForbiddens()
+			if err != nil { return err }
+			for i, r := range records { if r.ID == id { fromMap(data, &records[i]); records[i].ID = id; records[i].UpdatedAt = now(); return h.store.SaveBrandForbiddens(records) } }
+			return fmt.Errorf("forbidden phrase not found: %s", id)
+		},
+		Delete: func(id string) error {
+			records, err := h.store.GetBrandForbiddens()
+			if err != nil { return err }
+			for i, r := range records { if r.ID == id { return h.store.SaveBrandForbiddens(append(records[:i], records[i+1:]...)) } }
+			return fmt.Errorf("forbidden phrase not found: %s", id)
+		},
+	}
+
 	// ── Products ───────────────────────────────
 	h.registry["products"] = TableOps{
 		List: func() ([]map[string]interface{}, error) {
@@ -640,7 +773,7 @@ func (h *DatabaseHandler) Delete(c *gin.Context) {
 func (h *DatabaseHandler) Tables(c *gin.Context) {
 	names := make([]string, 0, len(h.registry))
 	// Return in a fixed order
-	for _, name := range []string{"brand", "products", "persona", "pain", "evidence", "content", "assets", "tasks"} {
+	for _, name := range TableNames {
 		if _, ok := h.registry[name]; ok {
 			names = append(names, name)
 		}
@@ -700,17 +833,21 @@ func now() string {
 // ──────────────────────────────────────────────
 
 var TableLabels = map[string]string{
-	"brand":    "Brand 品牌",
-	"products": "Products 产品",
-	"persona":  "Persona 用户画像",
-	"pain":     "Pain 痛点",
-	"evidence": "Evidence 科学证据",
-	"content":  "Content 内容",
-	"assets":   "Assets 素材",
-	"tasks":    "Tasks 任务",
+	"brand":         "Brand 品牌",
+	"brand-tone":    "  └ 品牌语调",
+	"brand-values":  "  └ 品牌价值观",
+	"brand-keywords":  "  └ 关键词",
+	"brand-forbidden": "  └ 禁用话术",
+	"products":      "Products 产品",
+	"persona":       "Persona 用户画像",
+	"pain":          "Pain 痛点",
+	"evidence":      "Evidence 科学证据",
+	"content":       "Content 内容",
+	"assets":        "Assets 素材",
+	"tasks":         "Tasks 任务",
 }
 
-var TableNames = []string{"brand", "products", "persona", "pain", "evidence", "content", "assets", "tasks"}
+var TableNames = []string{"brand", "brand-tone", "brand-values", "brand-keywords", "brand-forbidden", "products", "persona", "pain", "evidence", "content", "assets", "tasks"}
 
 // FieldLabels returns human-readable labels for fields of a given table.
 var FieldLabels = map[string]map[string]string{
@@ -718,6 +855,22 @@ var FieldLabels = map[string]map[string]string{
 		"id": "ID", "name": "英文名称", "nameCN": "中文名称", "mission": "使命", "vision": "愿景",
 		"slogan": "口号", "logoConcept": "Logo设计理念", "logo": "Logo路径", "tone": "品牌语调",
 		"values": "品牌价值观", "forbiddenPhrases": "禁用话术", "keywords": "关键词",
+		"createdAt": "创建时间", "updatedAt": "更新时间",
+	},
+	"brand-tone": {
+		"id": "ID", "brandId": "品牌ID", "content": "语调描述",
+		"createdAt": "创建时间", "updatedAt": "更新时间",
+	},
+	"brand-values": {
+		"id": "ID", "brandId": "品牌ID", "value": "价值观", "sortOrder": "排序",
+		"createdAt": "创建时间", "updatedAt": "更新时间",
+	},
+	"brand-keywords": {
+		"id": "ID", "brandId": "品牌ID", "content": "关键词",
+		"createdAt": "创建时间", "updatedAt": "更新时间",
+	},
+	"brand-forbidden": {
+		"id": "ID", "brandId": "品牌ID", "content": "禁用话术",
 		"createdAt": "创建时间", "updatedAt": "更新时间",
 	},
 	"products": {
@@ -763,6 +916,10 @@ var FieldLabels = map[string]map[string]string{
 // TableFieldOrder returns fields in display order for each table.
 var TableFieldOrder = map[string][]string{
 	"brand":    {"id", "name", "nameCN", "mission", "vision", "slogan", "logoConcept", "logo", "tone", "values", "keywords", "forbiddenPhrases", "createdAt", "updatedAt"},
+	"brand-tone":    {"id", "brandId", "content", "createdAt", "updatedAt"},
+	"brand-values":  {"id", "brandId", "value", "sortOrder", "createdAt", "updatedAt"},
+	"brand-keywords":  {"id", "brandId", "content", "createdAt", "updatedAt"},
+	"brand-forbidden": {"id", "brandId", "content", "createdAt", "updatedAt"},
 	"products": {"id", "category", "categoryEN", "name", "variant", "usage", "targetUsers", "specifications", "supplier", "cost", "status", "createdAt", "updatedAt"},
 	"persona":  {"id", "name", "age", "traits", "problems", "scenarios", "createdAt", "updatedAt"},
 	"pain":     {"id", "description", "why", "productId", "productName", "videoId", "experimentId", "createdAt", "updatedAt"},
